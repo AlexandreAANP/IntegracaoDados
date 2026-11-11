@@ -1,0 +1,91 @@
+[
+  {
+    "_id": 1,
+    "medicalClearance": true,
+    "preExistingInjuries": [
+      "Mild wrist tendonitis"
+    ],
+    "restingHeartRateBpm": 68,
+    "bloodPressure": "118/78",
+    "physicianApprovalRequired": false,
+    "emergencyContact": {
+      "name": "John Smith",
+      "relation": "Spouse",
+      "phone": "555-0199"
+    }
+  },
+  {
+    "_id": 2,
+    "medicalClearance": true,
+    "preExistingInjuries": [
+      "Previous lower back strain"
+    ],
+    "restingHeartRateBpm": 72,
+    "bloodPressure": "124/82",
+    "physicianApprovalRequired": false,
+    "emergencyContact": {
+      "name": "Sarah Smith",
+      "relation": "Spouse",
+      "phone": "555-0212"
+    }
+  },
+  {
+    "_id": 3,
+    "medicalClearance": true,
+    "preExistingInjuries": [],
+    "restingHeartRateBpm": 65,
+    "bloodPressure": "110/70",
+    "physicianApprovalRequired": false,
+    "emergencyContact": {
+      "name": "Alice Smith",
+      "relation": "Parent",
+      "phone": "555-0211"
+    }
+  },
+  {
+    "_id": 4,
+    "medicalClearance": true,
+    "preExistingInjuries": [
+      "None"
+    ],
+    "restingHeartRateBpm": 55,
+    "bloodPressure": "115/75",
+    "physicianApprovalRequired": false,
+    "emergencyContact": {
+      "name": "Jane Doe",
+      "relation": "Spouse",
+      "phone": "555-0399"
+    }
+  },
+  {
+    "_id": 5,
+    "medicalClearance": true,
+    "preExistingInjuries": [
+      "Right patellar tendon tracking issue"
+    ],
+    "restingHeartRateBpm": 62,
+    "bloodPressure": "112/76",
+    "physicianApprovalRequired": false,
+    "emergencyContact": {
+      "name": "David Wu",
+      "relation": "Sibling",
+      "phone": "555-0488"
+    }
+  },
+  {
+    "_id": 6,
+    "medicalClearance": false,
+    "preExistingInjuries": [
+      "Mild osteoarthritis in left knee",
+      "Rotator cuff stiffness"
+    ],
+    "restingHeartRateBpm": 76,
+    "bloodPressure": "132/85",
+    "physicianApprovalRequired": true,
+    "emergencyContact": {
+      "name": "Clara Vance",
+      "relation": "Spouse",
+      "phone": "555-0599"
+    }
+  }
+]
