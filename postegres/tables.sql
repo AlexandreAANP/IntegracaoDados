@@ -1,36 +1,22 @@
--- 1. Client Table (Represents an organization, account holder, or company)
-CREATE TABLE Client (
-    Client_ID INT PRIMARY KEY,
-    Name VARCHAR(100) NOT NULL,
-    Email VARCHAR(100) UNIQUE,
-    Phone VARCHAR(20),
-    Address TEXT,
-    Created_At TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- 2. Person Table (Represents an individual user/member)
+-- 1. Person is the shared parent record for gym members and employees.
 CREATE TABLE Person (
     Person_ID INT PRIMARY KEY,
     First_Name VARCHAR(50) NOT NULL,
     Last_Name VARCHAR(50) NOT NULL,
     Email VARCHAR(100) UNIQUE,
     Phone VARCHAR(20),
-    Date_Of_Birth DATE,
-    FK_CLIENT_ID INT,
-    FOREIGN KEY (FK_CLIENT_ID) REFERENCES Client(Client_ID)
+    Date_Of_Birth DATE
 );
 
--- 3. Person_Client Table (Many-to-Many junction table)
-CREATE TABLE Person_Client (
-    FK_Person_ID INT,
-    FK_Client_ID INT,
-    Relationship_Type VARCHAR(50), -- e.g., 'Primary Member', 'Dependent', 'Employee'
-    PRIMARY KEY (FK_Person_ID, FK_Client_ID),
-    FOREIGN KEY (FK_Person_ID) REFERENCES Person(Person_ID),
-    FOREIGN KEY (FK_Client_ID) REFERENCES Client(Client_ID)
+-- 2. Client is a Person subtype representing a gym member.
+CREATE TABLE Client (
+    Client_ID INT PRIMARY KEY,
+    Joined_At TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    Status VARCHAR(30) NOT NULL DEFAULT 'Active',
+    FOREIGN KEY (Client_ID) REFERENCES Person(Person_ID)
 );
 
--- 4. Gym Table (Represents gym locations or facilities)
+-- 3. Gym Table (Represents gym locations or facilities)
 CREATE TABLE Gym (
     Gym_ID INT PRIMARY KEY,
     Name VARCHAR(100) NOT NULL,
@@ -40,17 +26,14 @@ CREATE TABLE Gym (
     Closing_Time TIME
 );
 
--- 5. Staff Table (Employees assigned to a gym)
+-- 4. Staff is a Person subtype representing an employee assigned to a gym.
 CREATE TABLE Staff (
     Staff_ID INT PRIMARY KEY,
     FK_GYM_ID INT NOT NULL,
-    First_Name VARCHAR(50) NOT NULL,
-    Last_Name VARCHAR(50) NOT NULL,
-    Email VARCHAR(100) UNIQUE,
-    Phone VARCHAR(20),
     Role VARCHAR(50) NOT NULL,
     Hire_Date DATE,
     Status VARCHAR(30) NOT NULL DEFAULT 'Active',
+    FOREIGN KEY (Staff_ID) REFERENCES Person(Person_ID),
     FOREIGN KEY (FK_GYM_ID) REFERENCES Gym(Gym_ID)
 );
 
@@ -63,7 +46,7 @@ CREATE TABLE Classes (
     Description TEXT,
     Capacity INT,
     Instructor_Name VARCHAR(100),
-    Schedule_Time DATETIME,
+    Schedule_Time TIMESTAMP,
     FOREIGN KEY (FK_GYM_ID) REFERENCES Gym(Gym_ID),
     FOREIGN KEY (FK_STAFF_ID) REFERENCES Staff(Staff_ID)
 );
@@ -107,16 +90,16 @@ CREATE TABLE Inventory (
     FOREIGN KEY (FK_SUPPLIER_ID) REFERENCES Supplier(Supplier_ID)
 );
 
--- A person's booking and attendance are tracked independently from client accounts.
+-- A member's booking and attendance are tracked through the Client subtype.
 CREATE TABLE Class_Booking (
     Booking_ID INT PRIMARY KEY,
     FK_Class_ID INT NOT NULL,
-    FK_Person_ID INT NOT NULL,
+    FK_CLIENT_ID INT NOT NULL,
     Booked_At TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     Status VARCHAR(30) NOT NULL DEFAULT 'Enrolled',
-    UNIQUE (FK_Class_ID, FK_Person_ID),
+    UNIQUE (FK_Class_ID, FK_CLIENT_ID),
     FOREIGN KEY (FK_Class_ID) REFERENCES Classes(Class_ID),
-    FOREIGN KEY (FK_Person_ID) REFERENCES Person(Person_ID)
+    FOREIGN KEY (FK_CLIENT_ID) REFERENCES Client(Client_ID)
 );
 
 CREATE TABLE Membership_Plan (
@@ -131,14 +114,14 @@ CREATE TABLE Membership_Plan (
 
 CREATE TABLE Membership (
     Membership_ID INT PRIMARY KEY,
-    FK_Person_ID INT NOT NULL,
+    FK_CLIENT_ID INT NOT NULL,
     FK_GYM_ID INT NOT NULL,
     FK_PLAN_ID INT NOT NULL,
     Start_Date DATE NOT NULL,
     End_Date DATE,
     Status VARCHAR(30) NOT NULL DEFAULT 'Active',
     Created_At TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (FK_Person_ID) REFERENCES Person(Person_ID),
+    FOREIGN KEY (FK_CLIENT_ID) REFERENCES Client(Client_ID),
     FOREIGN KEY (FK_GYM_ID) REFERENCES Gym(Gym_ID),
     FOREIGN KEY (FK_PLAN_ID) REFERENCES Membership_Plan(Plan_ID)
 );
@@ -156,12 +139,12 @@ CREATE TABLE Payment (
 
 CREATE TABLE Attendance (
     Attendance_ID INT PRIMARY KEY,
-    FK_Person_ID INT NOT NULL,
+    FK_CLIENT_ID INT NOT NULL,
     FK_GYM_ID INT NOT NULL,
     FK_Class_ID INT,
     Check_In TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     Check_Out TIMESTAMP,
-    FOREIGN KEY (FK_Person_ID) REFERENCES Person(Person_ID),
+    FOREIGN KEY (FK_CLIENT_ID) REFERENCES Client(Client_ID),
     FOREIGN KEY (FK_GYM_ID) REFERENCES Gym(Gym_ID),
     FOREIGN KEY (FK_Class_ID) REFERENCES Classes(Class_ID)
 );

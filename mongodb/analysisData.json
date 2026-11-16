@@ -1,0 +1,359 @@
+[
+  {
+  "_id": {
+    "$oid": "65538e8f9b1d8c1234567890"
+  },
+  "clientId": 105, 
+  "fitness_goals": [
+    "Perda de massa gorda",
+    "Aumento da resistência cardiovascular",
+    "Melhoria da postura"
+  ],
+  "medical_alerts": "Ligeira escoliose. Evitar cargas excessivas na lombar.",
+  "assessments": [
+    {
+      "assessment_id": "a_991823",
+      "date": "2026-09-15T10:30:00Z",
+      "staffId": 32,
+      "metrics": {
+        "height_cm": 178,
+        "weight_kg": 86.5,
+        "bmi": 27.3,
+        "body_fat_percentage": 24.5,
+        "muscle_mass_kg": 34.2
+      },
+      "circumferences_cm": {
+        "chest": 105,
+        "waist": 94,
+        "hips": 102
+      },
+      "pt_notes": "Primeira avaliação. O cliente apresenta boa mobilidade geral, mas pouca capacidade cardiorrespiratória."
+    },
+    {
+      "assessment_id": "a_991950",
+      "date": "2026-11-16T14:00:00Z",
+      "staffId": 32,
+      "metrics": {
+        "height_cm": 178,
+        "weight_kg": 82.0,
+        "bmi": 25.8,
+        "body_fat_percentage": 21.0,
+        "muscle_mass_kg": 35.1
+      },
+      "circumferences_cm": {
+        "chest": 102,
+        "waist": 87,
+        "hips": 98
+      },
+      "pt_notes": "Excelente evolução em dois meses. Redução significativa do perímetro abdominal e ligeiro aumento de massa muscular."
+    }
+  ],
+  "last_updated": "2026-11-16T14:15:00Z"
+  },
+  {
+  "_id": {
+    "$oid": "65538e8f9b1d8c1234567891"
+  },
+  "clientId": 19,
+  "fitness_goals": [
+    "Aumento da força funcional",
+    "Melhoria da flexibilidade",
+    "Redução do stress"
+  ],
+  "medical_alerts": "Sem alertas médicos reportados. Priorizar progressão gradual nos exercícios de força.",
+  "assessments": [
+    {
+      "assessment_id": "a_992101",
+      "date": "2026-06-10T09:00:00Z",
+      "staffId": 24,
+      "metrics": {
+        "height_cm": 165,
+        "weight_kg": 68.2,
+        "bmi": 25.1,
+        "body_fat_percentage": 30.2,
+        "muscle_mass_kg": 24.8
+      },
+      "circumferences_cm": {
+        "chest": 92,
+        "waist": 79,
+        "hips": 101
+      },
+      "pt_notes": "Avaliação inicial antes das aulas de Pilates Core Flow. Boa mobilidade; trabalhar estabilidade do core."
+    },
+    {
+      "assessment_id": "a_992248",
+      "date": "2026-11-13T10:00:00Z",
+      "staffId": 24,
+      "metrics": {
+        "height_cm": 165,
+        "weight_kg": 66.8,
+        "bmi": 24.5,
+        "body_fat_percentage": 28.7,
+        "muscle_mass_kg": 25.3
+      },
+      "circumferences_cm": {
+        "chest": 91,
+        "waist": 76,
+        "hips": 99
+      },
+      "pt_notes": "Boa evolução na estabilidade e flexibilidade, com redução gradual da cintura."
+    }
+  ],
+  "last_updated": "2026-11-13T10:15:00Z"
+  },
+  {
+  "_id": {
+    "$oid": "65538e8f9b1d8c1234567892"
+  },
+  "clientId": 20,
+  "fitness_goals": [
+    "Aumento da massa muscular",
+    "Melhoria da força",
+    "Manutenção da saúde cardiovascular"
+  ],
+  "medical_alerts": "Histórico de desconforto no ombro direito. Evitar movimentos acima da cabeça se houver dor.",
+  "assessments": [
+    {
+      "assessment_id": "a_992302",
+      "date": "2026-06-15T15:00:00Z",
+      "staffId": 30,
+      "metrics": {
+        "height_cm": 180,
+        "weight_kg": 84.0,
+        "bmi": 25.9,
+        "body_fat_percentage": 20.8,
+        "muscle_mass_kg": 36.1
+      },
+      "circumferences_cm": {
+        "chest": 104,
+        "waist": 88,
+        "hips": 100
+      },
+      "pt_notes": "Avaliação inicial para o plano Personal Training Plus. Rever técnica e mobilidade do ombro antes de aumentar cargas."
+    },
+    {
+      "assessment_id": "a_992463",
+      "date": "2026-09-10T15:30:00Z",
+      "staffId": 30,
+      "metrics": {
+        "height_cm": 180,
+        "weight_kg": 85.1,
+        "bmi": 26.3,
+        "body_fat_percentage": 20.1,
+        "muscle_mass_kg": 37.0
+      },
+      "circumferences_cm": {
+        "chest": 106,
+        "waist": 88,
+        "hips": 101
+      },
+      "pt_notes": "Aumento de massa muscular e boa resposta ao treino. Ombro sem desconforto nas variações adaptadas."
+    }
+  ],
+  "last_updated": "2026-09-10T15:45:00Z"
+  },
+  {
+  "_id": {
+    "$oid": "65538e8f9b1d8c1234567893"
+  },
+  "clientId": 21,
+  "fitness_goals": [
+    "Melhoria do condicionamento físico",
+    "Aumento da resistência cardiovascular",
+    "Fortalecimento do core"
+  ],
+  "medical_alerts": "Asma ligeira induzida por exercício. Fazer aquecimento progressivo e manter a medicação habitual disponível.",
+  "assessments": [
+    {
+      "assessment_id": "a_992514",
+      "date": "2026-07-02T08:30:00Z",
+      "staffId": 30,
+      "metrics": {
+        "height_cm": 170,
+        "weight_kg": 72.5,
+        "bmi": 25.1,
+        "body_fat_percentage": 29.0,
+        "muscle_mass_kg": 27.1
+      },
+      "circumferences_cm": {
+        "chest": 96,
+        "waist": 83,
+        "hips": 104
+      },
+      "pt_notes": "Avaliação inicial associada ao Bootcamp Circuit. Começar com intervalos moderados e observar a resposta respiratória."
+    },
+    {
+      "assessment_id": "a_992689",
+      "date": "2026-11-13T19:45:00Z",
+      "staffId": 30,
+      "metrics": {
+        "height_cm": 170,
+        "weight_kg": 70.9,
+        "bmi": 24.5,
+        "body_fat_percentage": 27.2,
+        "muscle_mass_kg": 27.8
+      },
+      "circumferences_cm": {
+        "chest": 95,
+        "waist": 79,
+        "hips": 102
+      },
+      "pt_notes": "Melhoria da resistência e boa tolerância às aulas com aquecimento gradual. Continuar a progressão controlada."
+    }
+  ],
+  "last_updated": "2026-11-13T20:00:00Z"
+  },
+  {
+  "_id": {
+    "$oid": "65538e8f9b1d8c1234567894"
+  },
+  "clientId": 22,
+  "fitness_goals": [
+    "Redução da pressão arterial",
+    "Perda de massa gorda",
+    "Melhoria da mobilidade"
+  ],
+  "medical_alerts": "Pressão arterial elevada reportada pelo cliente. Manter intensidade moderada e seguir as recomendações do profissional de saúde.",
+  "assessments": [
+    {
+      "assessment_id": "a_992701",
+      "date": "2026-07-08T11:00:00Z",
+      "staffId": 30,
+      "metrics": {
+        "height_cm": 176,
+        "weight_kg": 98.0,
+        "bmi": 31.6,
+        "body_fat_percentage": 32.4,
+        "muscle_mass_kg": 35.0
+      },
+      "circumferences_cm": {
+        "chest": 112,
+        "waist": 108,
+        "hips": 110
+      },
+      "pt_notes": "Estabelecer rotina de atividade moderada e monitorizar esforço percebido durante as aulas."
+    },
+    {
+      "assessment_id": "a_992866",
+      "date": "2026-11-13T19:45:00Z",
+      "staffId": 30,
+      "metrics": {
+        "height_cm": 176,
+        "weight_kg": 94.7,
+        "bmi": 30.6,
+        "body_fat_percentage": 30.1,
+        "muscle_mass_kg": 35.6
+      },
+      "circumferences_cm": {
+        "chest": 109,
+        "waist": 103,
+        "hips": 108
+      },
+      "pt_notes": "Evolução positiva na composição corporal e mobilidade. Manter intensidade controlada e acompanhamento regular."
+    }
+  ],
+  "last_updated": "2026-11-13T20:00:00Z"
+  },
+  {
+  "_id": {
+    "$oid": "65538e8f9b1d8c1234567895"
+  },
+  "clientId": 23,
+  "fitness_goals": [
+    "Aumento da flexibilidade",
+    "Melhoria da postura",
+    "Fortalecimento do core"
+  ],
+  "medical_alerts": "Sem alertas médicos reportados. Evitar aumento brusco de carga e manter atenção à técnica.",
+  "assessments": [
+    {
+      "assessment_id": "a_992908",
+      "date": "2026-07-15T17:00:00Z",
+      "staffId": 24,
+      "metrics": {
+        "height_cm": 162,
+        "weight_kg": 59.0,
+        "bmi": 22.5,
+        "body_fat_percentage": 25.8,
+        "muscle_mass_kg": 22.3
+      },
+      "circumferences_cm": {
+        "chest": 86,
+        "waist": 68,
+        "hips": 94
+      },
+      "pt_notes": "Avaliação inicial antes das sessões de Pilates. Trabalhar alinhamento postural e estabilidade do tronco."
+    },
+    {
+      "assessment_id": "a_993071",
+      "date": "2026-11-14T18:00:00Z",
+      "staffId": 24,
+      "metrics": {
+        "height_cm": 162,
+        "weight_kg": 58.4,
+        "bmi": 22.3,
+        "body_fat_percentage": 24.9,
+        "muscle_mass_kg": 22.7
+      },
+      "circumferences_cm": {
+        "chest": 86,
+        "waist": 66,
+        "hips": 93
+      },
+      "pt_notes": "Melhoria visível no controlo postural e na flexibilidade, com progressão consistente."
+    }
+  ],
+  "last_updated": "2026-11-14T18:15:00Z"
+  },
+  {
+  "_id": {
+    "$oid": "65538e8f9b1d8c1234567896"
+  },
+  "clientId": 29,
+  "fitness_goals": [
+    "Aumento da resistência cardiovascular",
+    "Melhoria da força geral",
+    "Manutenção de hábitos de treino regulares"
+  ],
+  "medical_alerts": "Sensibilidade ocasional no joelho esquerdo. Preferir opções de baixo impacto quando necessário.",
+  "assessments": [
+    {
+      "assessment_id": "a_993105",
+      "date": "2026-08-01T10:00:00Z",
+      "staffId": 7,
+      "metrics": {
+        "height_cm": 168,
+        "weight_kg": 74.0,
+        "bmi": 26.2,
+        "body_fat_percentage": 31.0,
+        "muscle_mass_kg": 26.2
+      },
+      "circumferences_cm": {
+        "chest": 94,
+        "waist": 82,
+        "hips": 105
+      },
+      "pt_notes": "Avaliação inicial para orientar a participação nas aulas Cycle Burn. Ajustar resistência de acordo com o conforto do joelho."
+    },
+    {
+      "assessment_id": "a_993244",
+      "date": "2026-11-15T18:45:00Z",
+      "staffId": 7,
+      "metrics": {
+        "height_cm": 168,
+        "weight_kg": 72.8,
+        "bmi": 25.8,
+        "body_fat_percentage": 29.4,
+        "muscle_mass_kg": 26.8
+      },
+      "circumferences_cm": {
+        "chest": 93,
+        "waist": 79,
+        "hips": 103
+      },
+      "pt_notes": "Boa regularidade nas aulas e melhoria da resistência. Sem queixas recentes no joelho com os ajustes de carga."
+    }
+  ],
+  "last_updated": "2026-11-15T19:00:00Z"
+  }
+]

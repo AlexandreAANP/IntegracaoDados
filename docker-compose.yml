@@ -1,0 +1,59 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-gym_db}
+      POSTGRES_USER: ${POSTGRES_USER:-gym_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gym_dev_password}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postegres/tables.sql:/docker-entrypoint-initdb.d/01-tables.sql:ro
+      - ./postegres/insert.sql:/docker-entrypoint-initdb.d/02-insert.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mongodb:
+    image: mongo:8.0
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-gym_admin}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-gym_dev_password}
+      MONGO_INITDB_DATABASE: ${MONGO_DATABASE:-gym_analysis}
+    ports:
+      - "127.0.0.1:${MONGO_PORT:-27017}:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mongosh --quiet --username \"$${MONGO_INITDB_ROOT_USERNAME}\" --password \"$${MONGO_INITDB_ROOT_PASSWORD}\" --authenticationDatabase admin --eval \"db.adminCommand({ ping: 1 }).ok\""
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  mongodb-seed:
+    build:
+      context: ./mongodb
+      dockerfile: Dockerfile.seed
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      MONGO_HOST: mongodb
+      MONGO_PORT: 27017
+      MONGO_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-gym_admin}
+      MONGO_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-gym_dev_password}
+      MONGO_DATABASE: ${MONGO_DATABASE:-gym_analysis}
+    volumes:
+      - ./mongodb/analysisData.json:/seed/analysisData.json:ro
+    restart: "no"
+
+volumes:
+  postgres_data:
+  mongodb_data:
