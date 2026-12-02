@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  cassandra:
+    image: cassandra:latest
+    container_name: cassandra_projeto_mid
+    ports:
+      - "9042:9042"
+    volumes:
+      - ./database:/docker-entrypoint-initdb.d
+    restart: always

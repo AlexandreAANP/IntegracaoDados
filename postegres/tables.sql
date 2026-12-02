@@ -3,7 +3,7 @@ CREATE TABLE Person (
     Person_ID INT PRIMARY KEY,
     First_Name VARCHAR(50) NOT NULL,
     Last_Name VARCHAR(50) NOT NULL,
-    Email VARCHAR(100) UNIQUE,
+    Email VARCHAR(100) UNIQUE NOT NULL,
     Phone VARCHAR(20),
     Date_Of_Birth DATE
 );
